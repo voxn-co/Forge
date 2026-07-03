@@ -1,0 +1,15 @@
+
+---
+
+## `gitignore.tpl`
+
+```gitignore
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+.env
+dist/
+build/
+*.egg-info/

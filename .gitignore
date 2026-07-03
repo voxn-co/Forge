@@ -1,9 +1,13 @@
 __pycache__/
 *.py[cod]
+.pytest_cache/
+.coverage
+htmlcov/
 .venv/
-.env
+venv/
 dist/
 build/
 *.egg-info/
-.vscode/
 .idea/
+.vscode/
+.env

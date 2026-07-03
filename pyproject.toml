@@ -6,7 +6,17 @@ authors = [
     {name = "Voxn-Co"}
 ]
 requires-python = ">=3.11"
+dependencies = [
+    "typer",
+    "rich",
+]
 
 [build-system]
 requires = ["setuptools>=61"]
 build-backend = "setuptools.build_meta"
+
+[project.scripts]
+forge = "forge.cli.main:app"
+
+[tool.setuptools.package-data]
+forge = ["cli/templates/*.tpl"]
