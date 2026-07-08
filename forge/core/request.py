@@ -29,3 +29,5 @@ class Request:
                 self.headers[key.strip()] = value.strip()
 
         self.body = ""
+
+        self.params = {}

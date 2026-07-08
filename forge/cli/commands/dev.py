@@ -20,7 +20,12 @@ def dev():
 
     forge = load_app()
 
-    typer.secho("🔥 Starting Forge...", fg=typer.colors.CYAN)
+    route = forge.router.route_count()
+
+    typer.secho("🔥 Forge v0.1.0-alpha" \
+    "✓ Configuration loaded" \
+    "✓ Application loaded" \
+    f"✓ Routes: {route}", fg=typer.colors.CYAN)
 
     forge.run(
         host=config["host"],

@@ -15,7 +15,7 @@ def run_server(app, host, port):
     while True:
         client, address = server.accept()
 
-        raw_request = client.recv(1024).decode("utf-8")
+        raw_request = client.recv(8192).decode("utf-8")
 
         if not raw_request:
             client.close()
@@ -25,7 +25,9 @@ def run_server(app, host, port):
 
         request = Request(raw_request)
 
-        route = app.router.resolve(request.method, request.path)
+        route, params = app.router.resolve(request.method, request.path)
+
+        request.params = params
 
         if route:
             result = route.handler(request)
