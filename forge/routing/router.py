@@ -6,6 +6,7 @@ class Router:
         self._routes = {}
 
     def add_route(self, method, path, handler):
+        print(f"Registering: {method} {path}")
         route = Route(path, method, handler)
         self._routes[(method, path)] = route
         return route

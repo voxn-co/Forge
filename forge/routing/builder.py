@@ -1,37 +1,19 @@
 class RouteBuilder:
-    def __init__(self, app, path):
+    def __init__(self, app, path, method):
         self.app = app
         self.path = path
+        self.method = method
 
     def __call__(self, handler):
-        # default to GET route
-        self.app.add_route(
-            method="GET",
+        route = self.app.add_route(
+            method=self.method,
             path=self.path,
             handler=handler,
         )
+
+        self.route = route
         return handler
 
-    def get(self, handler):
-        self.route = self.app.router.add_route(
-            "GET",
-            self.path,
-            handler,
-        )
-        return self
-    
     def name(self, name):
         self.route.name = name
-        return self
-
-    def post(self, handler):
-        self.app.router.add_route("POST", self.path, handler)
-        return self
-
-    def put(self, handler):
-        self.app.router.add_route("PUT", self.path, handler)
-        return self
-
-    def delete(self, handler):
-        self.app.router.add_route("DELETE", self.path, handler)
         return self
