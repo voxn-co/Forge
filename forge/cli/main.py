@@ -5,6 +5,8 @@ from forge.cli.commands.doctor import app as doctor_app
 from forge.cli.commands.docs import app as docs_app
 from forge.cli.commands.new import app as new_app
 from forge.cli.commands.test import app as test_app
+from forge.cli.commands.version import app as version_app
+from forge.cli.commands.routes import app as routes_app
 
 app = typer.Typer(
     help="Forge CLI"
@@ -33,6 +35,16 @@ app.add_typer(
 app.add_typer(
     test_app,
     name="test",
+)
+
+app.add_typer(
+    version_app,
+    name="version",
+)
+
+app.add_typer(
+    routes_app,
+    name="routes",
 )
 
 if __name__ == "__main__":

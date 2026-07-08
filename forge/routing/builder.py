@@ -5,7 +5,7 @@ class RouteBuilder:
 
     def __call__(self, handler):
         # default to GET route
-        self.app.router.add_route(
+        self.app.add_route(
             method="GET",
             path=self.path,
             handler=handler,
